@@ -3,32 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Research Statement | Amatya Sharma</title>
+  <title>Research Statements | Amatya Sharma</title>
   <link rel="icon" href="images/umich.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400..700&amp;display=swap">
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      color: #222;
+      color: #222a24;
       background: #fff;
-      font-family: 'Alegreya Sans', Verdana, Helvetica, sans-serif;
-      font-size: 18px;
-      line-height: 1.55;
+      font: 1rem/1.65 system-ui, sans-serif;
     }
-    main { max-width: 720px; margin: 12vh auto; padding: 24px; }
-    a { color: #2f855a; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid #2f855a; outline-offset: 4px; }
-    h1 { font-size: clamp(2rem, 7vw, 2.7rem); line-height: 1.15; margin: 32px 0 10px; }
-    p { color: #5e6f5e; margin: 0; }
+    main { max-width: 44rem; margin-inline: auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem; }
+    a { color: #236748; text-underline-offset: .2em; }
+    a:hover { color: #143b26; }
+    a:focus-visible { outline: 2px solid #236748; outline-offset: 4px; }
+    h1, h2 { color: #25472e; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 1.75rem 0 .6rem; }
+    h2 { font-size: 1.15rem; margin: 0 0 .35rem; }
+    p { margin: 0; }
+    .intro { margin-bottom: 1.4rem; }
+    .version { border-top: 1px solid #dce5dc; padding: 1.1rem 0; }
   </style>
 </head>
 <body>
   <main>
     <a href="professional.html#home">← Amatya Sharma</a>
-    <h1>Research Statement</h1>
-    <p>Work in progress.</p>
+    <h1>Research statements</h1>
+    <p class="intro">I study how the structure of a problem affects the time and memory an algorithm needs and the accuracy it can achieve.</p>
+    <section class="version">
+      <h2><a href="data/Amatya_Sharma_Research_Overview.pdf">Nontechnical research statement (PDF)</a></h2>
+      <p>An illustrated account of my work on grouping data, reasoning about changing rules, and the questions I want to pursue next.</p>
+    </section>
+    <section class="version">
+      <h2><a href="data/Amatya_Sharma_Research_Statement_Technical.pdf">Technical research statement (PDF)</a></h2>
+      <p>Research results and open questions in streaming algorithms, constraint satisfaction, and approximation algorithms for clustering.</p>
+    </section>
   </main>
 </body>
 </html>
