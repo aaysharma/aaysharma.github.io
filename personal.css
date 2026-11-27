@@ -1,17 +1,36 @@
-/* Local personal-page draft. Shared images and playful theme modes stay intact. */
-body.theme-warm-coffee:not(.coffee-mode):not(.naruto-mode) {
-  --page-bg: #fcf6ec;
-  --body-text: #49352a;
-  --muted-text: #7b6050;
-  --heading-text: #4d2f22;
-  --link-color: #895630;
-  --link-hover: #653d26;
-  --section-border: #e3cfb5;
-  --card-bg: #f1e2cd;
-  --card-bg-strong: #f8efdf;
-  --button-bg: #805333;
+/* Aged paper for the default personal theme. */
+body.theme-warm-coffee.bg-none:not(.coffee-mode, .naruto-mode, .dark-mode) {
+  --page-bg: #f1e1c4;
+  --body-text: #423022;
+  --muted-text: #694e39;
+  --heading-text: #4a2b1c;
+  --link-color: #764321;
+  --link-hover: #552d18;
+  --section-border: #cdb38a;
+  --card-bg: #e9d2ac;
+  --card-bg-strong: #ecdbb9;
+  --button-bg: var(--paper-coffee-ink);
   --button-hover: #623b26;
+  isolation: isolate;
   background: var(--page-bg);
+}
+
+body.theme-warm-coffee.bg-none:not(.coffee-mode, .naruto-mode, .dark-mode)::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(ellipse at center, rgb(255 246 222 / 58%) 30%, rgb(255 246 222 / 26%)),
+    url("images/aged-coffee-paper.jpg") center / 100% 100% no-repeat;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  body.theme-warm-coffee.bg-none:not(.coffee-mode, .naruto-mode, .dark-mode)::before {
+    background-position: center, left center;
+    background-size: cover, auto 100%;
+  }
 }
 
 body { font-size: 16px; line-height: 1.75; }
@@ -34,36 +53,36 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .site-nav .site-wordmark { margin-right: auto; font-family: Georgia, 'Times New Roman', serif; color: var(--heading-text); font-size: 1.3rem; white-space: nowrap; }
 .site-wordmark span { font-family: var(--site-font); color: var(--muted-text); font-size: 0.76rem; font-weight: 400; }
 .site-nav .nav-external { margin: 0 0 0 2px; padding: 5px 0 5px 20px; border: 0; border-left: 1px solid var(--section-border); }
-.nav-theme-button { margin: 0; padding: 4px 10px; font-size: 0.8rem; }
 
 #about { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 30px 76px; align-items: center; padding: 76px 0 52px; }
 .about-copy { min-width: 0; }
 .about-text { margin: 0; font-size: 1.08rem; line-height: 1.85; text-align: left; }
 .about-affiliation { margin: 20px 0 0; font-size: 0.82rem; color: var(--muted-text); }
 .about-affiliation span { padding: 0 7px; }
-.about-portrait { justify-self: center; }
+.about-portrait { position: relative; justify-self: center; }
+.portrait-trigger { position: absolute; right: -12px; bottom: 1px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--section-border); border-radius: 50%; background: var(--card-bg-strong); font-size: 20px; line-height: 1; cursor: pointer; }
+.portrait-trigger:hover { border-color: var(--link-color); }
 .profile-pic { width: 174px; height: 174px; object-fit: cover; border: 7px solid var(--card-bg-strong); box-sizing: border-box; box-shadow: 0 0 0 1px var(--section-border); }
-.profile-pic-wrap::after { top: auto; bottom: -4px; right: -5px; font-size: 30px; animation: none; }
 .now-brewing { grid-column: 1 / -1; width: 100%; margin: 8px 0 0; padding: 23px 0 0; border: 0; border-top: 1px solid var(--section-border); grid-template-columns: 1fr 1fr; gap: 24px 56px; font-size: 0.87rem; }
 .now-brewing-label { font-size: 0.73rem; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 6px; }
+.favorite-view-note { display: block; color: var(--muted-text); }
 
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .section-heading h2 { margin: 0; }
-#espresso-toggle { display: inline; padding: 0; border: 0; background: transparent; font-size: 0.72em; vertical-align: 3px; cursor: pointer; }
-.coffee-actions { margin: 0; flex-shrink: 0; }
-.suggest-coffee { border: 1px solid var(--section-border); border-radius: 999px; color: var(--link-color); background: var(--card-bg); padding: 9px 17px; font-size: 0.83rem; font-weight: 600; cursor: pointer; box-shadow: none; }
-.suggest-coffee:hover { background: var(--card-bg); color: var(--link-hover); transform: none; }
-.coffee-carousel { margin: 28px 0 0; padding-bottom: 58px; }
-.coffee-slide { flex-direction: row; align-items: stretch; gap: 32px; padding: 0; }
-.coffee-card { min-width: 0; flex: 1 1 0; max-width: calc(50% - 16px); padding: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: left; }
-.coffee-card img { height: 270px; margin: 0 0 12px; border-radius: 5px; object-fit: cover; }
+#espresso-toggle { display: inline; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; font-size: 0.72em; vertical-align: 3px; cursor: pointer; touch-action: manipulation; }
+.coffee-card { min-width: 0; flex: 0 0 min(310px, 88%); scroll-snap-align: start; padding: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: left; }
+.coffee-card img { display: block; height: 238px; margin: 0 0 12px; border-radius: 5px; object-fit: cover; }
+.coffee-card img.coffee-photo-full { object-fit: contain; }
 .coffee-card h3 { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.4; }
 .coffee-card h3 a { color: var(--heading-text); }
 .coffee-card p { font-size: 0.89rem; line-height: 1.7; }
 .coffee-card .coffee-meta { color: var(--muted-text); font-size: 0.79rem; margin: 0 0 8px; }
-.coffee-carousel-btn { top: auto; bottom: 0; transform: none; width: 36px; height: 36px; padding: 0; font-size: 0.85rem; color: var(--link-color); background: transparent; border: 1px solid var(--section-border); border-radius: 50%; }
-.coffee-carousel-btn.prev { left: auto; right: 46px; }
-.coffee-carousel-btn.next { right: 0; }
+.coffee-picks { display: none; grid-column: 1 / -1; scroll-margin-top: 98px; }
+.coffee-mode .coffee-picks { display: block; }
+.coffee-picks ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 20px; padding: 0; margin: 16px 0 0; list-style: none; }
+.coffee-picks li { background: var(--card-bg); border-top: 1px solid var(--section-border); padding: 16px; }
+.coffee-picks li span { display: block; color: var(--muted-text); font-size: 0.84rem; }
+.coffee-picks li p { margin: 6px 0 0; }
 
 #captures > p:not(.eyebrow) { color: var(--muted-text); font-size: 0.94rem; }
 .filmstrip { gap: 22px; padding: 16px 0 14px; scrollbar-width: thin; scrollbar-color: var(--section-border) transparent; }
@@ -72,6 +91,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .nature-caption { position: static; padding: 9px 0; background: none; opacity: 1; color: var(--muted-text); font-size: 0.8rem; }
 .nature-photo:hover img { transform: none; }
 .lightbox .lightbox-caption { color: #f5f0e1; }
+.lightbox { margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; color: #f5f0e1; }
+.lightbox[open] { display: flex; }
+.lightbox::backdrop { background: transparent; }
+.lightbox-thumb { padding: 0; overflow: hidden; background: none; }
+.lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .postcard-layout { display: block; margin-top: 28px; }
 .postcard-block { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 12px 64px; }
@@ -83,6 +107,306 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .naruto-prompt-icon { width: 44px; height: 44px; filter: none; border-radius: 0; }
 .signature { margin-top: -25px; font-size: 1.5rem; color: var(--heading-text); }
 footer { border: 0; text-align: left; padding: 16px 0 0; margin-top: 20px; color: var(--muted-text); font-size: 0.74rem; }
+
+/* The Easter eggs carry their art and color palette through the whole page. */
+:root {
+  --paper-coffee-ink: #805333;
+  --coffee-wallpaper-ink: 24 17 13;
+  --coffee-scene: url("images/modes/after-hours.jpg");
+  --coffee-wallpaper: url("images/modes/coffee-wallpaper.jpg");
+  --naruto-scene: url("images/modes/shinobi-dusk.jpg");
+}
+
+body.coffee-mode {
+  --page-bg: rgb(var(--coffee-wallpaper-ink));
+  --body-text: #f6e7d9;
+  --muted-text: #ceb39e;
+  --heading-text: #f8ead8;
+  --link-color: #edb085;
+  --link-hover: #fff0d9;
+  --section-border: #76513d;
+  --card-bg: #291c15;
+  --card-bg-strong: #1c130f;
+  --button-bg: #edb085;
+  --button-text: #211511;
+  --button-hover: #ffd1aa;
+  --mode-ink: var(--coffee-wallpaper-ink);
+  --mode-card-radius: 9px;
+  --mode-wallpaper: var(--coffee-wallpaper);
+  --mode-art: var(--coffee-scene);
+}
+
+body.naruto-mode {
+  --page-bg: #0c1426;
+  --body-text: #eceffc;
+  --muted-text: #bfc7e1;
+  --heading-text: #fff5e9;
+  --link-color: #ffad76;
+  --link-hover: #ffdabf;
+  --section-border: #465479;
+  --card-bg: #141e36;
+  --card-bg-strong: #10182b;
+  --button-bg: #ffad76;
+  --button-text: #171e34;
+  --button-hover: #ffd5b8;
+  --mode-ink: 12 20 38;
+  --mode-card-radius: 0px;
+  --mode-wallpaper: url("images/modes/naruto-wallpaper.jpg");
+  --mode-art: var(--naruto-scene);
+}
+
+body:is(.coffee-mode, .naruto-mode) {
+  isolation: isolate;
+  background: var(--page-bg);
+}
+
+body:is(.coffee-mode, .naruto-mode)::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, transparent, rgb(var(--mode-ink) / 29%) 40% 60%, transparent),
+    var(--mode-wallpaper) center / cover no-repeat;
+}
+
+/* The stains blend into the paper behind the page content. */
+.coffee-rain { pointer-events: none; }
+
+.coffee-rain > canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  mix-blend-mode: multiply;
+}
+
+.coffee-rain::before,
+.coffee-rain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+}
+
+.coffee-rain::after {
+  z-index: -1;
+  background: rgb(var(--coffee-wallpaper-ink));
+  opacity: var(--coffee-paper-shade, 0);
+  transition: opacity 500ms ease-out;
+}
+
+.coffee-rain::before {
+  z-index: 1100;
+  background:
+    linear-gradient(90deg, transparent, rgb(var(--coffee-wallpaper-ink) / 29%) 40% 60%, transparent),
+    var(--coffee-wallpaper) center / cover no-repeat rgb(var(--coffee-wallpaper-ink));
+  opacity: 0;
+  transition: opacity 1100ms ease-in-out;
+}
+
+.coffee-rain.covering::before { opacity: 1; }
+.coffee-rain.settling::before { opacity: 0; transition: opacity 720ms ease-out; }
+.coffee-rain.settling::after, .coffee-rain.settling > canvas { visibility: hidden; }
+body:has(.coffee-rain):not(.coffee-mode) > :is(.site-nav, main) {
+  opacity: calc(1 - 0.82 * var(--coffee-paper-shade, 0));
+  transition: opacity 500ms ease-out;
+}
+
+body:is(.coffee-mode, .naruto-mode) .site-nav {
+  background: rgb(var(--mode-ink) / 93%);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 24%);
+}
+
+body.coffee-mode .site-nav { border-color: #855d45; }
+body.naruto-mode .site-nav { border-color: #566587; }
+
+body:is(.coffee-mode, .naruto-mode) :is(#coffees, #captures, #postcards) .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--link-color);
+}
+
+body:is(.coffee-mode, .naruto-mode) :is(#coffees, #captures, #postcards) .eyebrow::before {
+  content: "";
+  width: 17px;
+  height: 1px;
+  background: currentColor;
+}
+
+body.naruto-mode :is(#coffees, #captures, #postcards) .eyebrow::before {
+  width: 13px;
+  transform: skewX(-26deg);
+  height: 4px;
+}
+
+body:is(.coffee-mode, .naruto-mode) #about {
+  padding-top: 32px;
+  row-gap: 34px;
+}
+
+.mode-hero {
+  display: none;
+  grid-column: 1 / -1;
+  justify-items: start;
+  align-content: center;
+  gap: 18px;
+  box-sizing: border-box;
+  min-height: clamp(400px, 43vw, 500px);
+  padding: clamp(24px, 6vw, 74px);
+  border: 1px solid var(--section-border);
+  background: linear-gradient(90deg, rgb(9 9 17 / 35%), transparent 68%), var(--mode-art) center / cover;
+  color: #fff5e9;
+}
+
+.coffee-mode .coffee-hero,
+.naruto-mode .naruto-hero {
+  display: grid;
+  animation: mode-reveal 550ms ease both;
+}
+
+.coffee-hero {
+  border-radius: 8px;
+  box-shadow: 0 20px 46px rgb(10 5 2 / 34%);
+}
+
+.naruto-hero {
+  border-bottom: 3px solid var(--link-color);
+  box-shadow: 0 20px 46px rgb(5 8 20 / 36%);
+}
+
+@keyframes mode-reveal {
+  from { opacity: 0.4; transform: translateY(8px); }
+}
+
+.mode-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--link-color);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+}
+
+.mode-kicker::before {
+  content: "";
+  width: 24px;
+  border-top: 1px solid currentColor;
+}
+
+.mode-title {
+  margin: 0;
+  font: 400 clamp(3.25rem, 7.4vw, 6.5rem) / 0.95 Georgia, serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.coffee-hero em { color: #ffc08f; }
+
+.naruto-hero .mode-title {
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(3.3rem, 7.4vw, 6.2rem);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.naruto-hero .mode-title span { display: block; color: #ffad76; }
+
+.mode-action,
+.mode-exit {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--link-color);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.mode-action { margin-top: 8px; }
+.mode-exit { padding: 5px 11px; white-space: nowrap; cursor: pointer; }
+.coffee-mode :is(.mode-action, .mode-exit) { border-radius: 999px; }
+.mode-action:hover, .mode-exit:hover { background: var(--button-bg); color: var(--button-text); }
+
+body:is(.coffee-mode, .naruto-mode) :is(.now-brewing, .coffee-card, .nature-photo, .postcard-address) {
+  border-radius: var(--mode-card-radius);
+}
+
+body:is(.coffee-mode, .naruto-mode) .now-brewing {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 19px 22px;
+  border: 1px solid var(--section-border);
+  background: var(--card-bg);
+}
+
+body:is(.coffee-mode, .naruto-mode) .coffee-card {
+  box-sizing: border-box;
+  padding: 14px 14px 18px;
+  border: 1px solid var(--section-border);
+  background: var(--card-bg);
+}
+
+body.coffee-mode .coffee-card h3 { font: 400 1.25rem / 1.25 Georgia, serif; }
+body:is(.coffee-mode, .naruto-mode) .nature-photo {
+  box-sizing: border-box;
+  padding: 7px 7px 0;
+  border: 1px solid var(--section-border);
+  background: var(--card-bg);
+}
+
+body:is(.coffee-mode, .naruto-mode) .nature-caption { padding: 8px 5px 9px; }
+body:is(.coffee-mode, .naruto-mode) .postcard-address { border-color: var(--link-color); }
+body:is(.coffee-mode, .naruto-mode) .lightbox { background: rgb(var(--mode-ink) / 97%); }
+body:is(.coffee-mode, .naruto-mode) :is(.lightbox-nav, .lightbox-close) {
+  border: 1px solid var(--section-border);
+  background: var(--card-bg);
+  color: var(--link-color);
+}
+
+body:is(.coffee-mode, .naruto-mode) :is(.lightbox-nav, .lightbox-close):hover {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+body:is(.coffee-mode, .naruto-mode) .lightbox-thumb.active { border-color: var(--link-color); }
+body.naruto-mode :is(.coffee-card, .now-brewing, .postcard-address, .nature-photo) { border-top: 2px solid var(--link-color); }
+body.naruto-mode :is(.coffee-card img, .nature-photo img) { border-radius: 0; }
+body.naruto-mode :is(h1, h2) { font-family: var(--site-font); font-weight: 700; }
+body.naruto-mode .profile-pic { box-shadow: 0 0 0 2px var(--link-color); }
+
+.naruto-modal {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  box-sizing: border-box;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #536389;
+  border-bottom: 3px solid #ffad76;
+  background: #131d35;
+  color: #eceffc;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 56%);
+}
+
+.naruto-modal::backdrop { background: rgb(5 9 20 / 76%); }
+.naruto-modal-card { position: relative; }
+.naruto-dialog-art { height: clamp(124px, 29vh, 204px); background: var(--naruto-scene) 73% 34% / cover; }
+.naruto-dialog-copy { padding: 24px clamp(18px, 5vw, 32px) 28px; }
+.naruto-dialog-copy h2 { color: #fff5e9; font: 700 clamp(1.6rem, 5vw, 2.2rem) / 1.15 var(--site-font); margin-bottom: 12px; }
+.naruto-dialog-copy > p:last-of-type { margin: 0; }
+.naruto-dialog-copy .eyebrow { color: #ffad76; }
+.naruto-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; }
+.naruto-modal button { cursor: pointer; }
+.naruto-modal button:focus-visible { outline-color: #ffb587; }
+.naruto-modal-actions button { border: 1px solid #ffad76; padding: 7px 12px; color: #182038; background: #ffad76; font-weight: 700; }
+.naruto-modal-actions button[value="cancel"] { color: #fff5e9; background: transparent; border-color: #647197; }
+.naruto-modal-actions button:hover { background: #ffd1af; color: #182038; }
+.naruto-modal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; padding: 0; border: 1px solid #828cad; background: #131d35; color: #fff5e9; line-height: 1; font-size: 1.45rem; }
 
 @media (max-width: 850px) {
   main { width: calc(100% - 48px); }
@@ -104,23 +428,39 @@ footer { border: 0; text-align: left; padding: 16px 0 0; margin-top: 20px; color
   #about { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
   .about-portrait { grid-row: 1; justify-self: start; }
   .profile-pic { width: 108px; height: 108px; border-width: 4px; }
-  .profile-pic-wrap::after { font-size: 24px; }
   h1 { font-size: 2.65rem; margin: 10px 0 18px; }
   .about-text { font-size: 0.98rem; line-height: 1.85; }
   .about-affiliation { line-height: 1.8; font-size: 0.75rem; }
   .now-brewing { grid-template-columns: 1fr; gap: 18px; margin-top: 0; font-size: 0.82rem; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: 14px; }
   h2 { font-size: 1.85rem; }
-  .coffee-slide { flex-direction: column; gap: 30px; }
-  .coffee-card { max-width: 100%; }
-  .coffee-card img { height: 245px; }
+  .coffee-card { flex-basis: min(270px, 88%); }
+  .coffee-card img { height: 215px; }
   .nature-photo { flex-basis: 270px; }
   .nature-photo img { height: 215px; }
   .postcard-block { grid-template-columns: 1fr; gap: 18px; }
   .postcard-address { grid-column: 1; grid-row: auto; }
+  body:is(.coffee-mode, .naruto-mode) #about { padding-top: 18px; }
+  body:is(.coffee-mode, .naruto-mode)::before { background-position: center, right center; }
+  .coffee-rain::before { background-position: center, right center; }
+  .mode-hero {
+    grid-row: 1;
+    align-content: end;
+    min-height: 370px;
+    gap: 12px;
+    padding: 24px;
+    background: linear-gradient(0deg, rgb(9 9 17 / 93%), rgb(9 9 17 / 36%) 48%, transparent 80%), var(--mode-art) right / cover;
+  }
+  body:is(.coffee-mode, .naruto-mode) .about-portrait { grid-row: 2; }
+  .mode-title { font-size: clamp(2.6rem, 10vw, 4rem); }
+  .naruto-hero .mode-title { font-size: clamp(2.8rem, 11vw, 4.2rem); }
+  body:is(.coffee-mode, .naruto-mode) .site-nav { gap: 8px 12px; }
+  .mode-exit { font-size: 0.73rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; }
+  *, :not(.coffee-rain)::before, :not(.coffee-rain)::after { transition: none !important; }
+  body:has(.coffee-rain):not(.coffee-mode) > :is(.site-nav, main) { transition: opacity 500ms ease-out !important; }
 }

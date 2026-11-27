@@ -68,7 +68,6 @@
       --wallpaper-attachment: scroll;
 
       /* Coffee easter egg wallpaper. */
-      --coffee-wallpaper-image: url("images/coffeebg.png");
 
       --nav-width: 220px;
       /*
@@ -328,27 +327,6 @@
       white-space: nowrap;
     }
 
-    .nav-theme-button {
-      display: none;
-      margin: 14px 10px 0;
-      padding: 8px 12px;
-      border: 1px dashed rgba(150, 112, 86, 0.32);
-      border-radius: 999px;
-      background: rgba(255, 250, 243, 0.42);
-      color: var(--link-color);
-      font-family: var(--site-font);
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-
-    .nav-theme-button:hover {
-      background: var(--nav-hover-bg);
-      color: var(--link-hover);
-      transform: translateX(3px);
-    }
-
 
     .site-nav::-webkit-scrollbar {
       height: 4px;
@@ -419,66 +397,9 @@
 
     /* =========================================================
        About/profile section
-       Note: pseudo-elements do not reliably render on <img>, so the
-       coffee emoji sits on a wrapper instead.
        ========================================================= */
     .about-header {
       text-align: center;
-    }
-
-    .profile-pic-wrap {
-      position: relative;
-      display: inline-block;
-      overflow: visible;
-      --sage-orbit-radius: 118px;
-    }
-
-    .coffee-orbit {
-      display: none;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .orbit-coffee {
-      position: absolute;
-      left: -14px;
-      top: -14px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 248, 236, 0.88);
-      border: 1px solid rgba(255, 138, 0, 0.46);
-      box-shadow: 0 0 10px rgba(255, 138, 0, 0.30);
-      font-size: 17px;
-      transform: rotate(var(--angle)) translate(var(--sage-orbit-radius)) rotate(calc(-1 * var(--angle)));
-      animation: coffeePulse 2.4s ease-in-out infinite;
-      animation-delay: var(--delay);
-    }
-
-    @keyframes coffeePulse {
-      0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 138, 0, 0)); }
-      50% { filter: drop-shadow(0 0 8px rgba(255, 138, 0, 0.72)); }
-    }
-
-    @keyframes coffeeSageOrbit {
-      to { transform: rotate(360deg); }
-    }
-
-    .profile-pic-wrap::after {
-      content: "☕";
-      position: absolute;
-      top: -14px;
-      right: -14px;
-      font-size: 32px;
-      animation: steam 2s infinite ease-in-out;
     }
 
     .profile-pic {
@@ -522,37 +443,6 @@
       margin-bottom: 2px;
     }
 
-    /* =========================================================
-       Coffee carousel
-       Randomized on each page load.
-       ========================================================= */
-    .coffee-actions {
-      margin-top: -8px;
-      margin-bottom: 28px;
-    }
-
-    .coffee-carousel {
-      position: relative;
-      width: 100%;
-      max-width: none;
-      margin: 32px 0 0 0;
-      overflow: hidden;
-    }
-
-    .coffee-track {
-      display: flex;
-      transition: transform 0.45s ease-in-out;
-      will-change: transform;
-    }
-
-    .coffee-slide {
-      display: flex;
-      flex: 0 0 100%;
-      justify-content: center;
-      gap: 30px;
-      padding: 20px;
-      box-sizing: border-box;
-    }
 
     .coffee-card {
       flex: 1;
@@ -587,33 +477,6 @@
       color: var(--muted-text);
       font-size: 0.9rem;
       margin: 2px 0 6px;
-    }
-
-    .coffee-carousel-btn {
-      position: absolute;
-      top: 50%;
-      z-index: 10;
-      transform: translateY(-50%);
-      border: none;
-      border-radius: 50%;
-      background-color: var(--nav-bg);
-      font-size: 24px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .coffee-carousel-btn:hover {
-      background-color: var(--button-hover);
-      color: white;
-    }
-
-    .coffee-carousel-btn.prev {
-      left: 10px;
-    }
-
-    .coffee-carousel-btn.next {
-      right: 10px;
     }
 
     /* =========================================================
@@ -853,520 +716,10 @@
       color: var(--link-hover);
     }
 
-    body.naruto-mode .naruto-prompt {
-      color: #ffd7a8;
-      border-top-color: rgba(255, 138, 0, 0.40);
-    }
-
-    body.naruto-mode .naruto-prompt-icon {
-      filter: drop-shadow(0 0 12px rgba(255, 138, 0, 0.46));
-    }
-
-    body.naruto-mode .naruto-prompt button {
-      color: #ffd166;
-    }
-
-
-
     .signature {
       font-family: "Brush Script MT", cursive;
       font-size: 22px;
       text-align: right;
-    }
-
-    /* =========================================================
-       Coffee mode.
-       Toggled by clicking the coffee cup in the Coffees heading.
-       Uses images/coffees/coffeebg.png as a scrollable wallpaper.
-       ========================================================= */
-    body.coffee-mode {
-      --page-bg: #1f130b;
-      --body-text: #fff4e6;
-      --muted-text: #e1c3a5;
-      --heading-text: #ffd9a8;
-      --link-color: #d99a5f;
-      --link-hover: #ffe0b2;
-
-      --nav-bg: rgba(48, 30, 17, 0.86);
-      --nav-bg-mobile: rgba(48, 30, 17, 0.94);
-      --nav-hover-bg: rgba(255, 216, 168, 0.15);
-      --nav-border: rgba(217, 154, 95, 0.38);
-      --section-border: rgba(217, 154, 95, 0.35);
-
-      --card-bg: rgba(42, 25, 13, 0.70);
-      --card-bg-strong: rgba(42, 25, 13, 0.92);
-      --button-bg: #d99a5f;
-      --button-text: #1f130b;
-      --button-hover: #ffe0b2;
-
-      background-color: #1f130b;
-      background-image:
-        linear-gradient(rgba(31, 19, 11, 0.66), rgba(31, 19, 11, 0.66)),
-        var(--coffee-wallpaper-image),
-        radial-gradient(circle at 18% 24%, rgba(217, 154, 95, 0.24), transparent 28%),
-        radial-gradient(circle at 80% 76%, rgba(255, 224, 178, 0.18), transparent 30%);
-      background-size:
-        cover,
-        100% auto,
-        cover,
-        cover;
-      background-repeat:
-        no-repeat,
-        repeat-y,
-        no-repeat,
-        no-repeat;
-      background-position:
-        center top,
-        center top,
-        center,
-        center;
-      background-attachment:
-        scroll,
-        scroll,
-        scroll,
-        scroll;
-    }
-
-    body.coffee-mode section {
-      border-bottom-color: rgba(217, 154, 95, 0.38);
-    }
-
-    body.coffee-mode .site-nav {
-      box-shadow: 2px 0 16px rgba(217, 154, 95, 0.14);
-    }
-
-    body.coffee-mode .profile-pic {
-      box-shadow:
-        0 0 0 3px rgba(217, 154, 95, 0.46),
-        0 8px 28px rgba(217, 154, 95, 0.22);
-    }
-
-    body.coffee-mode .profile-pic-wrap::after {
-      content: "☕";
-      filter: drop-shadow(0 0 8px rgba(255, 224, 178, 0.75));
-      animation: caffeinatedSteam 1.2s infinite ease-in-out;
-    }
-
-    body.coffee-mode .coffee-card,
-    body.coffee-mode .nature-photo {
-      box-shadow: 0 5px 18px rgba(217, 154, 95, 0.18);
-    }
-
-    body.coffee-mode .coffee-card {
-      border: 1px solid rgba(217, 154, 95, 0.24);
-    }
-
-    body.coffee-mode .coffee-carousel-btn {
-      background-color: rgba(217, 154, 95, 0.82);
-      color: #1f130b;
-    }
-
-    body.coffee-mode .now-brewing {
-      border-top-color: rgba(217, 154, 95, 0.42);
-      border-bottom-color: rgba(217, 154, 95, 0.42);
-    }
-
-    body.coffee-mode h1::after,
-    body.coffee-mode h2::after {
-      content: "  caffeine mode";
-      color: #d99a5f;
-      font-size: 0.62em;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      opacity: 0.86;
-    }
-
-    body.coffee-mode .about-header::before {
-      content: "fully caffeinated";
-      display: inline-block;
-      margin: 0 auto 14px;
-      padding: 6px 14px;
-      border: 1px solid rgba(217, 154, 95, 0.48);
-      border-radius: 999px;
-      color: #ffe0b2;
-      background: rgba(31, 19, 11, 0.62);
-      box-shadow: 0 0 18px rgba(217, 154, 95, 0.18);
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: lowercase;
-    }
-
-    .coffee-bubbles {
-      display: none;
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    body.coffee-mode .coffee-bubbles {
-      display: block;
-    }
-
-    .coffee-bubbles span {
-      position: absolute;
-      bottom: -70px;
-      left: var(--x);
-      font-size: var(--s);
-      opacity: 0.50;
-      animation: coffeeFloat var(--dur) linear infinite;
-      animation-delay: var(--delay);
-      filter: drop-shadow(0 0 8px rgba(255, 224, 178, 0.35));
-    }
-
-    @keyframes coffeeFloat {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.50;
-      }
-      100% {
-        transform: translateY(-115vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes caffeinatedSteam {
-      0% { transform: translateY(0) rotate(-4deg) scale(1); opacity: 0.70; }
-      50% { transform: translateY(-8px) rotate(5deg) scale(1.20); opacity: 1; }
-      100% { transform: translateY(0) rotate(-4deg) scale(1); opacity: 0.70; }
-    }
-
-    /* =========================================================
-       Naruto mode.
-       Toggled by the plain-text Naruto button in the navbar.
-       No external images; just a deliberately louder orange/black theme.
-       ========================================================= */
-    body.naruto-mode {
-      --page-bg: #111827;
-      --body-text: #fff7ed;
-      --muted-text: #ffd7a8;
-      --heading-text: #ffb84d;
-      --link-color: #ff8a00;
-      --link-hover: #ffd166;
-
-      --nav-bg: rgba(17, 24, 39, 0.86);
-      --nav-bg-mobile: rgba(17, 24, 39, 0.94);
-      --nav-hover-bg: rgba(255, 138, 0, 0.18);
-      --nav-border: rgba(255, 138, 0, 0.36);
-      --section-border: rgba(255, 138, 0, 0.36);
-
-      --card-bg: rgba(17, 24, 39, 0.66);
-      --card-bg-strong: rgba(17, 24, 39, 0.90);
-      --button-bg: #ff8a00;
-      --button-text: #111827;
-      --button-hover: #ffd166;
-
-      background-color: #111827;
-      background-image:
-        linear-gradient(rgba(17, 24, 39, 0.72), rgba(17, 24, 39, 0.72)),
-        var(--naruto-wallpaper-image),
-        radial-gradient(circle at 18% 22%, rgba(255, 138, 0, 0.22), transparent 26%),
-        radial-gradient(circle at 78% 72%, rgba(255, 209, 102, 0.18), transparent 30%);
-      background-size:
-        cover,
-        100% auto,
-        cover,
-        cover;
-      background-repeat:
-        no-repeat,
-        repeat-y,
-        no-repeat,
-        no-repeat;
-      background-position:
-        center top,
-        center top,
-        center,
-        center;
-      background-attachment:
-        scroll,
-        scroll,
-        scroll,
-        scroll;
-    }
-
-    body.naruto-mode section {
-      border-bottom-color: rgba(255, 138, 0, 0.38);
-    }
-
-    body.naruto-mode .site-nav {
-      box-shadow: 2px 0 14px rgba(255, 138, 0, 0.14);
-    }
-
-    body.naruto-mode .site-nav a,
-    body.naruto-mode .nav-theme-button {
-      color: #fff7ed;
-    }
-
-    body.naruto-mode .site-nav a:hover,
-    body.naruto-mode .site-nav a.active,
-    body.naruto-mode .nav-theme-button:hover,
-    body.naruto-mode .nav-theme-button.active {
-      color: #ffd166;
-      background-color: rgba(255, 138, 0, 0.20);
-    }
-
-    body.naruto-mode .profile-pic {
-      box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.55), 0 8px 24px rgba(255, 138, 0, 0.28);
-    }
-
-    body.naruto-mode .profile-pic-wrap::after {
-      content: "";
-      display: none;
-    }
-
-    body.naruto-mode .coffee-orbit {
-      display: block;
-      animation: coffeeSageOrbit 14s linear infinite;
-    }
-
-    body.naruto-mode .orbit-coffee {
-      color: #111827;
-      background: rgba(255, 209, 102, 0.92);
-      border-color: rgba(255, 138, 0, 0.72);
-    }
-
-    body.naruto-mode .coffee-card,
-    body.naruto-mode .nature-photo {
-      box-shadow: 0 4px 14px rgba(255, 138, 0, 0.18);
-    }
-
-    body.naruto-mode .now-brewing {
-      border-top-color: rgba(255, 138, 0, 0.38);
-      border-bottom-color: rgba(255, 138, 0, 0.38);
-    }
-
-    body.naruto-mode .nav-theme-button {
-      display: block;
-      border-color: rgba(255, 138, 0, 0.52);
-      background-color: rgba(255, 138, 0, 0.16);
-      color: #ffd166;
-    }
-
-
-    body.naruto-mode .coffee-carousel-btn {
-      background-color: rgba(255, 138, 0, 0.74);
-      color: #111827;
-    }
-
-    body.naruto-mode .postcard-block {
-      position: relative;
-    }
-
-    body.naruto-mode .postcard-block::after {
-      content: "忍";
-      position: absolute;
-      right: 4px;
-      bottom: -4px;
-      color: rgba(255, 138, 0, 0.28);
-      font-size: 4rem;
-      font-weight: 700;
-      pointer-events: none;
-    }
-
-    .naruto-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 10001;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(255, 138, 0, 0.24), transparent 28%),
-        rgba(17, 24, 39, 0.86);
-      box-sizing: border-box;
-    }
-
-    .naruto-modal.open {
-      display: flex;
-    }
-
-    .naruto-modal-card {
-      position: relative;
-      width: min(560px, 94vw);
-      padding: 28px;
-      border: 1px solid rgba(255, 138, 0, 0.46);
-      border-radius: 22px;
-      background:
-        linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(45, 24, 9, 0.95)),
-        radial-gradient(circle at top right, rgba(255, 138, 0, 0.18), transparent 34%);
-      color: #fff7ed;
-      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.42), 0 0 32px rgba(255, 138, 0, 0.18);
-      text-align: center;
-      overflow: hidden;
-      box-sizing: border-box;
-    }
-
-    .naruto-modal-card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background:
-        repeating-linear-gradient(
-          45deg,
-          rgba(255, 138, 0, 0.075) 0 10px,
-          transparent 10px 22px
-        );
-      transform: rotate(8deg);
-      pointer-events: none;
-    }
-
-    .naruto-modal-card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .naruto-modal-close {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      z-index: 2;
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff7ed;
-      font-size: 1.55rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .naruto-modal-symbol {
-      width: 70px;
-      height: 70px;
-      margin: 0 auto 14px;
-      border: 5px solid #ff8a00;
-      border-right-color: transparent;
-      border-radius: 50%;
-      box-shadow: 0 0 22px rgba(255, 138, 0, 0.34);
-      transform: rotate(-24deg);
-    }
-
-    .naruto-modal-card h2 {
-      color: #ffd166;
-      margin-bottom: 10px;
-    }
-
-    .naruto-modal-card p {
-      color: #fff7ed;
-      font-size: 1.02rem;
-    }
-
-    .naruto-modal-small {
-      color: #ffd7a8 !important;
-      font-size: 0.95rem !important;
-    }
-
-    .naruto-modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .naruto-modal-actions button {
-      border: none;
-      border-radius: 999px;
-      padding: 9px 14px;
-      background: #ff8a00;
-      color: #111827;
-      font-family: var(--site-font);
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.18s ease, background-color 0.18s ease;
-    }
-
-    .naruto-modal-actions button.secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff7ed;
-      border: 1px solid rgba(255, 209, 102, 0.30);
-    }
-
-    .naruto-modal-actions button:hover {
-      transform: translateY(-1px);
-      background: #ffd166;
-    }
-
-    .naruto-modal-actions button.loading {
-      cursor: wait;
-      opacity: 0.82;
-      pointer-events: none;
-      position: relative;
-      padding-left: 34px;
-    }
-
-    .naruto-modal-actions button.loading::before {
-      content: "";
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      width: 12px;
-      height: 12px;
-      margin-top: -6px;
-      border: 2px solid rgba(17, 24, 39, 0.35);
-      border-top-color: #111827;
-      border-radius: 50%;
-      animation: narutoSpin 0.65s linear infinite;
-    }
-
-    @keyframes narutoSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    .naruto-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      z-index: 10002;
-      transform: translateX(-50%) translateY(18px);
-      opacity: 0;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(17, 24, 39, 0.92);
-      color: #ffd166;
-      border: 1px solid rgba(255, 138, 0, 0.42);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      pointer-events: none;
-      font-weight: 700;
-    }
-
-    .naruto-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    body.naruto-mode h1::after,
-    body.naruto-mode h2::after {
-      content: "  coffee sage mode";
-      color: #ff8a00;
-      font-size: 0.62em;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      opacity: 0.85;
-    }
-
-    body.naruto-mode .about-header::before {
-      content: "coffee sage mode";
-      display: inline-block;
-      margin: 0 auto 14px;
-      padding: 6px 14px;
-      border: 1px solid rgba(255, 138, 0, 0.48);
-      border-radius: 999px;
-      color: #ffd166;
-      background: rgba(17, 24, 39, 0.62);
-      box-shadow: 0 0 18px rgba(255, 138, 0, 0.18);
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: lowercase;
     }
 
     /* =========================================================
@@ -1415,19 +768,7 @@
       color: #ffd9b3 !important;
     }
 
-    body.dark-mode .suggest-coffee {
-      background-color: #ffa366 !important;
-      color: #1f1f1f !important;
-      box-shadow: 0 2px 6px rgba(255, 163, 102, 0.40);
-    }
 
-    body.dark-mode .suggest-coffee:hover {
-      background-color: #ffbb80 !important;
-    }
-
-    body.dark-mode .profile-pic-wrap::after {
-      color: #ffa366;
-    }
 
     /* =========================================================
        Responsive behavior
@@ -1436,20 +777,6 @@
       body.bg-personal-wallpaper {
         --wallpaper-attachment: scroll;
         --wallpaper-size: 100% auto;
-      }
-
-      body.naruto-mode,
-      body.coffee-mode {
-        background-size:
-          cover,
-          100% auto,
-          cover,
-          cover;
-        background-attachment:
-          scroll,
-          scroll,
-          scroll,
-          scroll;
       }
 
 
@@ -1494,17 +821,6 @@
         border-left: 1px dashed rgba(150, 112, 86, 0.32);
       }
 
-      .nav-theme-button {
-        flex: 0 0 auto;
-        margin: 0;
-        padding: 8px 12px;
-        transform: none;
-      }
-
-      .nav-theme-button:hover {
-        transform: none;
-      }
-
       main {
         width: 100%;
         margin-left: 0;
@@ -1518,29 +834,12 @@
         max-width: none;
       }
 
-      .coffee-slide {
-        flex-direction: column;
-        gap: 18px;
-      }
-
       .coffee-card {
         max-width: 100%;
       }
 
       .coffee-card img {
         height: 230px;
-      }
-
-      .profile-pic-wrap {
-        --sage-orbit-radius: 98px;
-      }
-
-      .orbit-coffee {
-        width: 24px;
-        height: 24px;
-        left: -12px;
-        top: -12px;
-        font-size: 15px;
       }
 
 
@@ -1602,46 +901,34 @@
         height: 48px;
       }
 
-      .naruto-modal-card {
-        padding: 24px 18px;
-      }
-
-      .naruto-modal-symbol {
-        width: 58px;
-        height: 58px;
-      }
-
     }
   </style>
-  <link rel="stylesheet" href="personal.css?v=20261024-personal" />
+  <link rel="stylesheet" href="personal.css?v=personal-11" />
+  <script defer src="assets/coffee-rain.js?v=5"></script>
 </head>
 
 <!--
   Current displays:
-  - Coffee: randomized carousel
+  - Coffee: randomized horizontal filmstrip
   - Nature: randomized horizontal filmstrip with expanded filmstrip viewer
 -->
 
 <body class="theme-warm-coffee bg-none">
-<!-- Naruto popup. Hidden by default; opened by the “What’s Naruto?” button. -->
-  <div id="naruto-modal" class="naruto-modal" aria-hidden="true">
-    <div class="naruto-modal-card" role="dialog" aria-modal="true" aria-labelledby="naruto-modal-title">
-      <button type="button" class="naruto-modal-close" onclick="closeNarutoModal()" aria-label="Close Naruto popup">×</button>
-      <div class="naruto-modal-symbol" aria-hidden="true"></div>
-      <h2 id="naruto-modal-title">So… what’s Naruto?</h2>
-      <p id="naruto-modal-text">
-        A chaotic little story about stubborn hope, friendship, hard work, and refusing to quit even when the world keeps score badly.
-      </p>
-      <p class="naruto-modal-small">
-        This site has a hidden shinobi mode. It is not subtle.
-      </p>
-      <div class="naruto-modal-actions">
-        <button type="button" onclick="enterNarutoModeFromModal(this)">Enter Naruto mode</button>
-        <button type="button" class="secondary" onclick="cycleNarutoWisdom()">One more line</button>
-        <button type="button" class="secondary" onclick="closeNarutoModal()">Maybe later</button>
+  <dialog id="naruto-modal" class="naruto-modal" aria-labelledby="naruto-modal-title">
+    <form method="dialog" class="naruto-modal-card">
+      <div class="naruto-dialog-art" aria-hidden="true"></div>
+      <button type="submit" value="cancel" class="naruto-modal-close" aria-label="Close Naruto introduction">×</button>
+      <div class="naruto-dialog-copy">
+        <p class="eyebrow">Naruto mode</p>
+        <h2 id="naruto-modal-title">Enter the village?</h2>
+        <p>Naruto is a story about hard work, found family, and getting back up. I tucked a little tribute to it into this page.</p>
+        <div class="naruto-modal-actions">
+          <button type="submit" value="enter" autofocus>Enter Naruto mode</button>
+          <button type="submit" value="cancel">Maybe later</button>
+        </div>
       </div>
-    </div>
-  </div>
+    </form>
+  </dialog>
 
   <header class="site-nav" aria-label="Personal page navigation">
     <a class="site-wordmark" href="#about">Amatya <span>/ off the clock</span></a>
@@ -1650,12 +937,26 @@
     <a href="#captures" data-section="captures"><span class="nav-label">Photos</span></a>
     <a href="#postcards" data-section="postcards"><span class="nav-label">Postcards</span></a>
     <a href="professional.html" class="nav-external"><span class="nav-label">Professional</span></a>
-    <button type="button" class="nav-theme-button" onclick="setNarutoMode(false)">Leave Naruto</button>
+    <button type="button" id="leave-mode" class="mode-exit" hidden>Leave mode</button>
   </header>
 
   <main>
     <!-- About -->
     <section id="about">
+      <div class="mode-hero coffee-hero" id="coffee-intro" tabindex="-1" role="region" aria-label="Coffee mode">
+        <p class="mode-kicker">Coffee mode</p>
+        <p class="mode-title">After <em>hours.</em></p>
+        <a class="mode-action" href="#after-hours-picks">See the house picks</a>
+      </div>
+      <div id="after-hours-picks" class="coffee-picks">
+        <h2>Three I’d order again</h2>
+        <ul id="coffee-picks-list"></ul>
+      </div>
+      <div class="mode-hero naruto-hero" id="naruto-intro" tabindex="-1" role="region" aria-label="Naruto mode">
+        <p class="mode-kicker">Naruto mode</p>
+        <p class="mode-title">Village <span>after dark.</span></p>
+        <a class="mode-action" href="#captures">Explore the photos</a>
+      </div>
       <div class="about-copy">
         <p class="eyebrow">A little beyond research</p>
         <h1>Amatya Sharma</h1>
@@ -1663,32 +964,22 @@
         <p class="about-affiliation">CSE, <a href="https://umich.edu/">UMich, Ann Arbor</a> <span aria-hidden="true">·</span> amatya [at] umich.edu</p>
       </div>
       <div class="about-portrait">
-        <span class="profile-pic-wrap">
-          <img
-            id="profile-pic-random"
-            src="images/me/me-modified.png"
-            alt="Amatya Sharma"
-            class="profile-pic"
-            title="Captured by my loving girlfriend Hershey"
-          />
-          <span class="coffee-orbit" aria-hidden="true">
-            <span class="orbit-coffee" style="--angle: 0deg; --delay: 0s;">☕</span>
-            <span class="orbit-coffee" style="--angle: 60deg; --delay: 0.2s;">☕</span>
-            <span class="orbit-coffee" style="--angle: 120deg; --delay: 0.4s;">☕</span>
-            <span class="orbit-coffee" style="--angle: 180deg; --delay: 0.6s;">☕</span>
-            <span class="orbit-coffee" style="--angle: 240deg; --delay: 0.8s;">☕</span>
-            <span class="orbit-coffee" style="--angle: 300deg; --delay: 1s;">☕</span>
-          </span>
-        </span>
+        <img
+          src="images/me/boat-portrait.jpg"
+          alt="Amatya Sharma"
+          class="profile-pic"
+        />
+        <button type="button" class="portrait-trigger" aria-label="Change profile photo" title="Change profile photo">☕</button>
       </div>
       <div class="now-brewing" aria-label="Now brewing">
         <div class="now-brewing-item">
           <span class="now-brewing-label">Now brewing</span>
-          Blue Tokai cold brew / whatever survives the week
+          RoosRoast Lobster Butter Love
         </div>
         <div class="now-brewing-item">
           <span class="now-brewing-label">Recent favorite view</span>
-          Mountains, lakes, or Ann Arbor pretending to be dramatic
+          <a id="favorite-view" href="#captures">Third Sister Lake at sunset</a>
+          <span class="favorite-view-note">Ann Arbor pretending to be dramatic.</span>
         </div>
       </div>
     </section>
@@ -1696,19 +987,12 @@
     <!-- Coffees -->
     <section id="coffees">
       <div class="section-heading">
-        <div><p class="eyebrow">Coffee notes</p><h2><button type="button" id="espresso-toggle" title="Toggle coffee mode" aria-label="Toggle coffee mode">☕</button> Coffees I Have Had</h2></div>
-      <div class="coffee-actions">
-        <button class="suggest-coffee" type="button" onclick="window.location.href='content/suggestmecoffee.html'">
-          Suggest a coffee ↗
-        </button>
+        <div>
+          <p class="eyebrow">Coffee notes</p>
+          <h2><button type="button" id="espresso-toggle" aria-label="Coffee mode" aria-pressed="false">☕</button> Coffees I Have Had</h2>
+        </div>
       </div>
-
-      </div>
-      <div class="coffee-carousel" aria-label="Coffee carousel">
-        <button class="coffee-carousel-btn prev" type="button" onclick="prevCoffeeSlide()" aria-label="Previous coffee">❮</button>
-        <div id="coffee-track" class="coffee-track"></div>
-        <button class="coffee-carousel-btn next" type="button" onclick="nextCoffeeSlide()" aria-label="Next coffee">❯</button>
-      </div>
+      <div id="coffee-filmstrip" class="filmstrip" role="region" aria-label="Coffee photos and notes" tabindex="0"></div>
     </section>
 
     <!-- Nature captures -->
@@ -1720,8 +1004,8 @@
       <p class="gallery-hint">Scroll to browse · select a photo to expand</p>
       <div id="nature-filmstrip" class="filmstrip"></div>
 
-      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded nature photo viewer">
-        <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close viewer">×</button>
+      <dialog class="lightbox" id="lightbox" aria-label="Expanded nature photo viewer">
+        <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close viewer" autofocus>×</button>
         <button class="lightbox-nav lightbox-prev" type="button" onclick="stepLightbox(-1)" aria-label="Previous photo">❮</button>
 
         <div class="lightbox-stage">
@@ -1731,7 +1015,7 @@
         </div>
 
         <button class="lightbox-nav lightbox-next" type="button" onclick="stepLightbox(1)" aria-label="Next photo">❯</button>
-      </div>
+      </dialog>
     </section>
 
     <!-- Postcards -->
@@ -1754,9 +1038,9 @@
           </p>
 
           <div class="naruto-prompt">
-            <img src="images/narutoicon.png" alt="Naruto icon" class="naruto-prompt-icon" onclick="openNarutoModal()" />
+            <img src="images/narutoicon.png" alt="Naruto icon" class="naruto-prompt-icon" data-open-naruto />
             <div class="naruto-prompt-text">
-              Have you watched Naruto? <button type="button" onclick="openNarutoModal()">What’s Naruto?</button>
+              Have you watched Naruto? <button type="button" id="naruto-toggle" data-open-naruto>What’s Naruto?</button>
             </div>
           </div>
         </div>
@@ -1772,56 +1056,48 @@
   </main>
 
   <script>
-    /* =========================================================
-       Random profile picture
-       Uses:
-       - images/me/me-modified.png
-       - images/me/me1-modified.png
-       - images/me/me2-modified.png
-       - images/me/me3-modified.png
-       - images/me/me4-modified.png
-       ========================================================= */
-    const profilePictures = [
-      "images/me/me-modified.png",
-      "images/me/me1-modified.png",
-      "images/me/me2-modified.png",
-      "images/me/me3-modified.jpg",
-      "images/me/me4-modified.png"
-    ];
+    function setupPortrait() {
+      const trigger = document.querySelector(".portrait-trigger");
+      const image = document.querySelector(".about-portrait .profile-pic");
+      const credit = "Captured by my loving girlfriend Hershey";
+      const credited = ["canyon-portrait.jpg", "harbor-portrait.jpg", "study-portrait.jpg"];
+      const portraits = [...credited, "mountain-bench.jpg", "mountain-portrait.jpg", "stone-arch-original-face.png", "sea-cliffs.jpg", "lakeside-boardwalk-glare-reduced.jpg", "boat-portrait.jpg"];
+      let current = image.getAttribute("src").split("/").pop();
+      let remaining = [];
 
-    function randomizeProfilePicture() {
-      const profilePic = document.getElementById("profile-pic-random");
-      if (!profilePic) return;
-
-      const randomIndex = Math.floor(Math.random() * profilePictures.length);
-      profilePic.src = profilePictures[randomIndex];
+      trigger.addEventListener("click", () => {
+        if (!remaining.length) remaining = shuffleArray(portraits.filter((portrait) => portrait !== current));
+        current = remaining.pop();
+        image.src = `images/me/${current}`;
+        if (credited.includes(current)) image.title = credit;
+        else image.removeAttribute("title");
+      });
     }
 
     /* =========================================================
-       Random Naruto wallpaper
-       Uses:
-       - images/naruto.png
-       - images/naruto1.png
-       - images/naruto2.png
+       Coffee filmstrip
        ========================================================= */
-    const narutoWallpapers = [
-      'url("images/naruto.png")',
-      'url("images/naruto2.png")',
-      'url("images/naruto3.png")',
-      'url("images/naruto4.png")',
-      'url("images/naruto5.png")',
-      'url("images/naruto6.png")'
-    ];
-
-    function randomizeNarutoWallpaper() {
-      const randomIndex = Math.floor(Math.random() * narutoWallpapers.length);
-      document.documentElement.style.setProperty("--naruto-wallpaper-image", narutoWallpapers[randomIndex]);
-    }
-
-    /* =========================================================
-       Coffee carousel
-       ========================================================= */
-const coffees = [
+    const coffees = [
+      { img: "images/coffees/roosroast-lobster-butter.jpg", name: "RoosRoast Coffee", city: "Ann Arbor", tried: "Lobster Butter Love", alt: "A colorful RoosRoast cup against a yellow wall", preserveCrop: true, link: "https://www.roosroast.com/collections/shop-all/products/lobster-butter-love", desc: "A cup of the roast I’m brewing at home right now." },
+      { img: "images/coffees/roosroast-lobster-butter-again.jpg", name: "RoosRoast Coffee", city: "Ann Arbor", tried: "Lobster Butter Love", alt: "Black coffee in a pink and yellow RoosRoast cup", focus: "center 71%", link: "https://www.roosroast.com/collections/shop-all/products/lobster-butter-love", desc: "Back for another cup. Black this time." },
+      { img: "images/coffees/socotra-iced-lattes.jpg", name: "Socotra Coffee House", city: "Ann Arbor", tried: "Iced Adeni and pistachio lattes", alt: "Two iced lattes in orange-lettered Socotra cups", preserveCrop: true, link: "https://maps.app.goo.gl/qtocei1JMdgyqJou5", desc: "Two iced lattes and a little dessert on the side." },
+      { img: "images/coffees/socotra-mango-tiramisu.jpg", name: "Socotra Coffee House", city: "Ann Arbor", tried: "Iced Adeni and mango tiramisu", alt: "Iced Adeni and a slice of mango tiramisu on a dark tray", preserveCrop: true, link: "https://maps.app.goo.gl/qtocei1JMdgyqJou5", desc: "Back at Socotra, this time with mango tiramisu." },
+      { img: "images/coffees/common-cup-two-lattes.jpg", name: "The Common Cup", city: "Ann Arbor", tried: "Marshmallow-topped drink and a latte", alt: "A marshmallow-topped drink beside a latte in a white cup", focus: "center top", link: "https://maps.app.goo.gl/sT65HkWaQSUCSY8HA", desc: "One cup piled with marshmallows. A plain latte in the other." },
+      { img: "images/coffees/laquila-tiramisu.jpg", name: "Tiramisu in L’Aquila", city: "L’Aquila, Italy", tried: "Tiramisu", alt: "Cocoa-dusted tiramisu in a white handled bowl", desc: "A tiramisu splurge in downtown L’Aquila." },
+      { img: "images/coffees/athenswas-green-tea.jpg", name: "MODERN Eatery, AthensWas", city: "Athens, Greece", tried: "Green tea and dessert", alt: "Green tea and a small dessert on the AthensWas table", focus: "center 62%", link: "https://www.athenswas.gr/restaurants/", desc: "A tea break at AthensWas with a little something sweet." },
+      { img: "images/coffees/blom-latte.jpg", name: "Bløm Meadworks", city: "Ann Arbor", tried: "Latte", alt: "A latte viewed from above on a wooden table", focus: "center 82%", desc: "A latte at the meadery in downtown Ann Arbor." },
+      { img: "images/coffees/bun-chai-pistachio-latte.jpg", name: "Bun Chai", tried: "Iced pistachio latte", alt: "A green iced latte in a Bun Chai cup", focus: "center 13%", desc: "An iced pistachio latte, bright green over ice." },
+      { img: "images/coffees/cannelle-coffee.jpg", name: "Cannelle", city: "Ann Arbor", tried: "Coffee", alt: "A foamy coffee in a ceramic cup and saucer", focus: "center 68%", desc: "A foamy cup at Cannelle." },
+      { img: "images/coffees/dozer-drip.jpg", name: "Dozer Coffee", city: "Ann Arbor", tried: "Drip coffee", alt: "Black coffee in a checkered Dozer mug", focus: "center 51%", link: "https://www.dozercoffee.com/home", desc: "Drip coffee in Dozer’s checkered mug." },
+      { img: "images/coffees/ann-arbor-mango-shake.jpg", name: "Downtown café", city: "Ann Arbor", tried: "Mango shake and a layered pastry", alt: "A mango shake and an iced pastry on a brass table", focus: "center 63%", desc: "A mango shake and a flaky pastry downtown." },
+      { img: "images/coffees/qahwah-house-karak.jpg", name: "Qahwah House", city: "Dearborn Heights", tried: "Karak chai", alt: "Glass pots of chai and cups on a Qahwah House tray", desc: "A pot of karak chai to share." },
+      { img: "images/coffees/sanaa-iced-lattes.jpg", name: "Sanaa Coffee House", city: "Ypsilanti", tried: "Pistachio and Sana’ani lattes", alt: "Iced Sana’ani and pistachio lattes on a white tray", focus: "center 28%", link: "https://sanaacoffeehouse-8p83yy4y.toast.site/order", desc: "Two iced lattes in Ypsi, one pistachio and one Sana’ani." },
+      { img: "images/coffees/shibam-adeni.jpg", name: "Shibam Coffee", tried: "Iced Adeni chai and cake", alt: "An iced chai and a slice of green-topped cake on a wooden tray", focus: "center 45%", link: "https://shibamcoffee.com/", desc: "Iced Adeni chai with a slice of cake on the side." },
+      { img: "images/coffees/rome-espresso.jpg", name: "Espresso in Rome", city: "Rome, Italy", tried: "Espresso", alt: "A shot of espresso in a glass cup on a white saucer", focus: "center 49%", desc: "A little glass of espresso in Rome." },
+      { img: "images/coffees/greece-airport-espresso.jpg", name: "Airport café", city: "Greece", tried: "Double espresso", alt: "A double espresso in a white cup beside a spoon", focus: "center 61%", desc: "A double espresso and Neapolitan-style pizza at the airport." },
+      { img: "images/coffees/black-coffee-in-sunlight.jpg", name: "Black Diesel Coffee", city: "Ann Arbor", tried: "Moeder’s Blend drip coffee", focus: "center 72%", link: "https://www.blackdieselcoffee.com/menu/", desc: "The house drip is nutty and chocolatey, with a little toffee sweetness and a hint of lemon zest. Good black." },
+      { img: "images/coffees/coffee-in-blue-mug.jpg", name: "19 Drips Coffee & Tea", city: "Ann Arbor", tried: "19’s Tea", focus: "center 64%", desc: "A mellow house tea and a good excuse to settle in with the laptop for a while." },
+      { img: "images/coffees/coffee-with-latte-art.jpg", name: "Vertex Coffee Roasters", city: "Ann Arbor", tried: "Café Miel", focus: "center 68%", link: "https://maps.app.goo.gl/dssM5Gsm61LZMdBy8", desc: "Honey and cinnamon give this latte a gentle sweetness. Grab a seat outside if it’s sunny." },
       { img: "images/coffees/coffee_london0.jpg", name: "EL&M", city: "London", tried: "EL&M Affogato", verdict: "airport treat", featured: false, link: "https://maps.app.goo.gl/KEXJ9jHW4Ne8GDw96", desc: "Quick airport coffee and brunch at Heathrow Terminal 3. The EL&M Affogato was a treat." },
       { img: "images/coffees/coffee_delhi2.jpg", name: "Diggin", city: "Delhi", tried: "Cafe latte", verdict: "reliable and pleasant", featured: false, link: "https://maps.app.goo.gl/8WM29Mj4CaA4gtXw9", desc: "Artsy, light, fun atmosphere. Good pizzas, nice cafe latte. Reliable and pleasant." },
       { img: "images/coffees/coffee_ccdiitkgp1.jpg", name: "Cafe Coffee Day, Kharagpur", city: "Kharagpur/Kolkata", tried: "Aztec, Cappuccino Mischief, Recharge, Unwind", verdict: "campus-era classic", featured: true, link: "https://maps.app.goo.gl/GDWbzFGEqoiTXopF9", desc: "Top picks: Aztec, Cappuccino Mischief, Recharge, Unwind. Avoid Cappuccino AWSM!" },
@@ -1842,72 +1118,52 @@ const coffees = [
       { img: "images/coffees/coffee_hamirpur1.jpg", name: "Sharmas, Hamirpur", city: "Himachal", tried: "Homemade iced latte", verdict: "cold brew comfort", featured: false, link: "#", desc: "Homemade iced latte using Blue Tokai cold brew and milk." }
     ];
 
-    const coffeeSlidesPerView = 2;
-    let currentCoffeeSlide = 0;
+    const houseCoffeePhotos = ["images/coffees/black-coffee-in-sunlight.jpg", "images/coffees/coffee-with-latte-art.jpg", "images/coffees/coffee_delhi1.jpg"];
 
     function shuffleArray(items) {
       return [...items].sort(() => Math.random() - 0.5);
     }
 
     function makeCoffeeCard(coffee) {
+      const title = coffee.link
+        ? `<a href="${coffee.link}" target="_blank" rel="noopener">${coffee.name}</a>`
+        : coffee.name;
+      const focus = coffee.focus ? ` style="object-position: ${coffee.focus}"` : "";
+      const photoClass = coffee.preserveCrop ? ' class="coffee-photo-full"' : "";
+      const details = [coffee.city, coffee.tried].filter(Boolean).join(" · ");
+
       return `
         <article class="coffee-card">
-          <img src="${coffee.img}" alt="${coffee.name}" loading="lazy" />
-          <h3><a href="${coffee.link}" target="_blank" rel="noopener">${coffee.name}</a></h3>
-          ${coffee.city ? `<p class="coffee-meta">${coffee.city}${coffee.tried ? " · " + coffee.tried : ""}</p>` : ""}
+          <img src="${coffee.img}" alt="${coffee.alt ?? coffee.name}" loading="lazy"${photoClass}${focus} />
+          <h3>${title}</h3>
+          ${details ? `<p class="coffee-meta">${details}</p>` : ""}
           <p>${coffee.desc}</p>
         </article>
       `;
     }
 
-    function buildCoffeeCarousel() {
-      const track = document.getElementById("coffee-track");
-      if (!track) return;
-
-      const randomizedCoffees = shuffleArray(coffees);
-      currentCoffeeSlide = 0;
-      track.innerHTML = "";
-
-      for (let i = 0; i < randomizedCoffees.length; i += coffeeSlidesPerView) {
-        const slide = document.createElement("div");
-        slide.className = "coffee-slide";
-
-        for (let j = 0; j < coffeeSlidesPerView; j++) {
-          const coffee = randomizedCoffees[i + j];
-          if (!coffee) break;
-
-          slide.insertAdjacentHTML("beforeend", makeCoffeeCard(coffee));
-        }
-
-        track.appendChild(slide);
-      }
-
-      updateCoffeeSlide();
+    function buildCoffeeFilmstrip() {
+      const filmstrip = document.getElementById("coffee-filmstrip");
+      filmstrip.innerHTML = shuffleArray(coffees).map(makeCoffeeCard).join("");
     }
 
-    function updateCoffeeSlide() {
-      const track = document.getElementById("coffee-track");
-      if (!track) return;
-
-      track.style.transform = `translateX(${-100 * currentCoffeeSlide}%)`;
-    }
-
-    function nextCoffeeSlide() {
-      const total = Math.ceil(coffees.length / coffeeSlidesPerView);
-      currentCoffeeSlide = (currentCoffeeSlide + 1) % total;
-      updateCoffeeSlide();
-    }
-
-    function prevCoffeeSlide() {
-      const total = Math.ceil(coffees.length / coffeeSlidesPerView);
-      currentCoffeeSlide = (currentCoffeeSlide - 1 + total) % total;
-      updateCoffeeSlide();
+    function buildCoffeePicks() {
+      document.getElementById("coffee-picks-list").innerHTML = houseCoffeePhotos.map((photo) => {
+        const coffee = coffees.find((entry) => entry.img === photo);
+        return `<li><strong>${coffee.tried}</strong><span>${coffee.name} · ${coffee.city}</span><p>${coffee.desc}</p></li>`;
+      }).join("");
     }
 
     /* =========================================================
        Nature filmstrip and expanded viewer
        ========================================================= */
 const captureImages = [
+      { src: "images/hills/milos-white-cliffs.jpg", caption: "Milos, white cliffs above deep-blue water", album: "Trips" },
+      { src: "images/hills/milos-waves-over-rock.jpg", caption: "Milos, waves breaking over dark rock", album: "Trips" },
+      { src: "images/hills/italy-green-valley.jpg", caption: "Italy, green valley framed by trees", album: "Trips" },
+      { src: "images/hills/italy-golden-hillside.jpg", caption: "Italy, golden hillside and mountain ridge", album: "Trips" },
+      { src: "images/hills/upper-peninsula-autumn-rapids.jpg", caption: "Upper Peninsula, autumn rapids with driftwood", album: "Michigan/US" },
+      { src: "images/hills/golden-autumn-canopy.jpg", caption: "Golden autumn canopy, October 28, 2026", album: "More captures" },
       { file: "hill1.jpg", caption: "Dudhsagar Falls, Goa", album: "Trips" },
       { file: "hill2.jpg", caption: "Chenni Kothi, Jibhi", album: "Himachal" },
       { file: "hill3.jpg", caption: "Hamirpur", album: "Himachal" },
@@ -1952,44 +1208,40 @@ const captureImages = [
       { file: "hill45.jpg", caption: "Bilaspur, HP", album: "Himachal" },
       { file: "hill46.jpg", caption: "K2 Peak", album: "Trips" },
       { file: "hill47.jpg", caption: "Ann Arbor, MI", album: "Michigan/US" },
-      { file: "hill59.jpg", caption: "Nature capture 59", album: "More captures" },
-      { file: "hill60.jpg", caption: "Nature capture 60", album: "More captures" },
-      { file: "hill61.jpg", caption: "Nature capture 61", album: "More captures" },
-      { file: "hill62.jpg", caption: "Nature capture 62", album: "More captures" },
-      { file: "hill63.jpg", caption: "Nature capture 63", album: "More captures" },
-      { file: "hill64.jpg", caption: "Nature capture 64", album: "More captures" },
-      { file: "hill65.jpg", caption: "Nature capture 65", album: "More captures" },
-      { file: "hill66.jpg", caption: "Nature capture 66", album: "More captures" },
-      { file: "hill67.jpg", caption: "Nature capture 67", album: "More captures" },
-      { file: "hill68.jpg", caption: "Nature capture 68", album: "More captures" },
-      { file: "hill69.jpg", caption: "Nature capture 69", album: "More captures" },
-      { file: "hill70.jpg", caption: "Nature capture 70", album: "More captures" },
-      { file: "hill71.jpg", caption: "Nature capture 71", album: "More captures" },
-      { file: "hill72.jpg", caption: "Nature capture 72", album: "More captures" },
-      { file: "hill73.jpg", caption: "Nature capture 73", album: "More captures" },
-      { file: "hill74.jpg", caption: "Nature capture 74", album: "More captures" },
-      { file: "hill75.jpg", caption: "Nature capture 75", album: "More captures" },
-      { file: "hill76.jpg", caption: "Nature capture 76", album: "More captures" },
-      { file: "hill77.jpg", caption: "Nature capture 77", album: "More captures" },
-      { file: "hill78.jpg", caption: "Nature capture 78", album: "More captures" },
-      { file: "hill79.jpg", caption: "Nature capture 79", album: "More captures" },
-      { file: "hill80.jpg", caption: "Nature capture 80", album: "More captures" },
-      { file: "hill81.jpg", caption: "Nature capture 81", album: "More captures" },
-      { file: "hill82.jpg", caption: "Nature capture 82", album: "More captures" },
-      { file: "hill83.jpg", caption: "Nature capture 83", album: "More captures" },
-      { file: "hill84.jpg", caption: "Nature capture 84", album: "More captures" },
-      { file: "hill85.jpg", caption: "Nature capture 85", album: "More captures" }
+      { file: "hill59.jpg", caption: "Ann Arbor, Michigan", album: "Michigan/US" },
+      { file: "hill60.jpg", caption: "Caltech Turtle Pond, Throop Memorial Garden, Pasadena", album: "Trips" },
+      { file: "hill61.jpg", caption: "Cholla Cactus Garden, Joshua Tree National Park", album: "Trips" },
+      { file: "hill62.jpg", caption: "Devils Golf Course, Death Valley National Park", album: "Trips" },
+      { file: "hill63.jpg", caption: "Salt flats and the Panamint Range, Death Valley National Park", album: "Trips" },
+      { file: "hill64.jpg", caption: "Canyon Overlook Trail, Zion National Park", album: "Trips" },
+      { file: "hill65.jpg", caption: "Zion National Park, Utah", album: "Trips" },
+      { file: "hill66.jpg", caption: "Sandstone peaks, Zion National Park", album: "Trips" },
+      { file: "hill67.jpg", caption: "Sandstone ridges, Zion National Park", album: "Trips" },
+      { file: "hill68.jpg", caption: "Zion–Mount Carmel Highway, Zion National Park", album: "Trips" },
+      { file: "hill69.jpg", caption: "Last light over the Dhauladhar Range from Hamirpur", album: "Himachal" },
+      { file: "hill70.jpg", caption: "Mahasu Devta Temple, Hanol, Uttarakhand", album: "Trips" },
+      { file: "hill71.jpg", caption: "Morning fog over the Pabbar Valley from Himalayan Resort, Kharapathar", album: "Himachal" },
+      { file: "hill72.jpg", caption: "Cuyahoga Valley National Park, Ohio", album: "Trips" },
+      { file: "hill73.jpg", caption: "Autumn creek, Great Smoky Mountains National Park", album: "Trips" },
+      { file: "hill74.jpg", caption: "Mississippi River from Chestnut Mountain Resort, Illinois", album: "Trips" },
+      { file: "hill75.jpg", caption: "Sandstone canyon, Starved Rock State Park", album: "Trips" },
+      { file: "hill76.jpg", caption: "Starved Rock State Park, Illinois", album: "Trips" },
+      { file: "hill77.jpg", caption: "Coast redwoods, Muir Woods National Monument, California", album: "Trips" },
+      { file: "hill78.jpg", caption: "Fog below Mount Tamalpais, California", album: "Trips" },
+      { file: "hill79.jpg", caption: "Drakes Beach, Point Reyes National Seashore", album: "Trips" },
+      { file: "hill80.jpg", caption: "Point Reyes Lighthouse stairs, California", album: "Trips" },
+      { file: "hill81.jpg", caption: "Sunset at Third Sister Lake, Saginaw Forest, Ann Arbor", album: "Michigan/US" },
+      { file: "hill82.jpg", caption: "Pondside boardwalk, Ann Arbor", album: "Michigan/US" },
+      { file: "hill83.jpg", caption: "Mount Washington, White Mountains, New Hampshire", album: "Trips" },
+      { file: "hill84.jpg", caption: "Snowy Dhauladhar peaks at dusk from Hamirpur", album: "Himachal" },
+      { file: "hill85.jpg", caption: "Autumn morning near Traverse City, Michigan", album: "Michigan/US" }
     ];
 
     let currentLightboxIndex = 0;
     let activeCaptureImages = [];
 
-    function shuffledCaptureImages() {
-      return shuffleArray(captureImages);
-    }
-
     function imagePath(photo) {
-      return "images/hills/" + photo.file;
+      return photo.src ?? "images/hills/" + photo.file;
     }
 
     function makeNatureFigure(photo, index) {
@@ -2005,8 +1257,9 @@ const captureImages = [
       const filmstrip = document.getElementById("nature-filmstrip");
       if (!filmstrip) return;
 
-      activeCaptureImages = shuffledCaptureImages();
+      activeCaptureImages = shuffleArray(captureImages);
       filmstrip.innerHTML = activeCaptureImages.map(makeNatureFigure).join("");
+      filmstrip.scrollLeft = 0;
       attachNatureLightbox(filmstrip);
     }
 
@@ -2015,12 +1268,9 @@ const captureImages = [
       if (!strip) return;
 
       strip.innerHTML = activeCaptureImages.map((photo, index) => `
-        <img
-          class="lightbox-thumb"
-          src="${imagePath(photo)}"
-          alt="${photo.caption}"
-          onclick="openLightbox(${index})"
-        />
+        <button type="button" class="lightbox-thumb" aria-label="${photo.caption}" onclick="openLightbox(${index})">
+          <img loading="lazy" src="${imagePath(photo)}" alt="" />
+        </button>
       `).join("");
     }
 
@@ -2037,8 +1287,9 @@ const captureImages = [
 
       strip.querySelectorAll(".lightbox-thumb").forEach((thumb, index) => {
         thumb.classList.toggle("active", index === currentLightboxIndex);
+        thumb.setAttribute("aria-current", index === currentLightboxIndex ? "true" : "false");
         if (index === currentLightboxIndex) {
-          thumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          thumb.scrollIntoView({ block: "nearest", inline: "center" });
         }
       });
     }
@@ -2048,14 +1299,16 @@ const captureImages = [
       if (!lightbox || !activeCaptureImages.length) return;
 
       currentLightboxIndex = (index + activeCaptureImages.length) % activeCaptureImages.length;
-      buildLightboxFilmstrip();
+      if (!lightbox.open) {
+        buildLightboxFilmstrip();
+        lightbox.showModal();
+      }
       updateLightbox();
-      lightbox.style.display = "flex";
     }
 
     function closeLightbox() {
       const lightbox = document.getElementById("lightbox");
-      if (lightbox) lightbox.style.display = "none";
+      if (lightbox?.open) lightbox.close();
     }
 
     function stepLightbox(step) {
@@ -2077,175 +1330,132 @@ const captureImages = [
         });
       });
 
-      lightbox.addEventListener("click", (event) => {
-        if (event.target === lightbox) closeLightbox();
-      });
     }
 
-    /* =========================================================
-       Coffee easter egg
-       ========================================================= */
-    const coffeeQuotes = [
-      "Coffee mode: fully caffeinated.",
-      "Dark roast detected. Proceed with mathematical caution.",
-      "One more espresso and this page proves a theorem.",
-      "Caffeine level: reviewer-response ready.",
-      "Coffee mode: brewed, not rendered."
-    ];
+    function setupPersonalModes(setActiveNav) {
+      const espresso = document.getElementById("espresso-toggle");
+      const naruto = document.getElementById("naruto-toggle");
+      const dialog = document.getElementById("naruto-modal");
+      const leave = document.getElementById("leave-mode");
+      const clicksToDownpour = 25;
+      let activeMode;
+      let coffeeRain;
+      let coffeeClicks = 0;
+      let coffeeRainTimer;
 
-    function showCoffeeToast(message) {
-      const toast = document.createElement("div");
-      toast.className = "naruto-toast";
-      toast.textContent = message;
-      document.body.appendChild(toast);
-
-      requestAnimationFrame(() => toast.classList.add("show"));
-
-      window.setTimeout(() => {
-        toast.classList.remove("show");
-        window.setTimeout(() => toast.remove(), 250);
-      }, 1800);
-    }
-
-    function setCoffeeMode(enabled) {
-      document.body.classList.toggle("coffee-mode", enabled);
-
-      if (enabled) {
-        document.body.classList.remove("dark-mode");
-        document.body.classList.remove("naruto-mode");
-        try {
-          localStorage.setItem("naruto-mode", "off");
-        } catch (error) {
-          // Ignore storage failures.
-        }
-        const quote = coffeeQuotes[Math.floor(Math.random() * coffeeQuotes.length)];
-        showCoffeeToast(quote);
-      } else {
-        showCoffeeToast("Coffee mode: decaffeinated.");
+      function clearCoffeeRain() {
+        clearTimeout(coffeeRainTimer);
+        coffeeRain?.destroy();
+        coffeeRain = null;
+        coffeeClicks = 0;
       }
-    }
 
-    function toggleCoffeeMode() {
-      setCoffeeMode(!document.body.classList.contains("coffee-mode"));
-    }
+      function setMode(mode, reveal = false) {
+        if (mode !== "coffee") clearCoffeeRain();
+        activeMode = mode;
+        document.body.classList.toggle("coffee-mode", mode === "coffee");
+        document.body.classList.toggle("naruto-mode", mode === "naruto");
+        if (mode) document.body.classList.remove("dark-mode");
+        espresso.setAttribute("aria-pressed", String(mode === "coffee"));
+        leave.hidden = !mode;
+        leave.textContent = mode === "coffee" ? "Leave coffee mode" : "Leave Naruto mode";
 
-    function toggleDarkMode() {
-      // Kept as a wrapper because the espresso icon already calls this.
-      toggleCoffeeMode();
-    }
+        try {
+          localStorage.setItem("naruto-mode", mode === "naruto" ? "on" : "off");
+        } catch {
+          // The mode still works when storage is unavailable.
+        }
 
-    const narutoWisdom = [
-      "It starts as a goofy ninja show. Then it becomes a suspiciously effective motivational system.",
-      "The core thesis: keep showing up, especially when nobody is impressed yet.",
-      "Hard work, found family, stubborn optimism. Also: dramatic running.",
-      "It is basically a long argument for not giving up before the story gets good.",
-      "Naruto mode is for when the website needs less restraint and more orange."
-    ];
+        if (reveal) {
+          document.getElementById("about").scrollIntoView({ behavior: "instant" });
+          document.getElementById(mode + "-intro").focus({ preventScroll: true });
+          setActiveNav("about");
+        }
+      }
 
-    function openNarutoModal() {
-      const modal = document.getElementById("naruto-modal");
-      if (!modal) return;
+      function addDownpour(count) {
+        coffeeRain.addBurst(count, true, () => {
+          if (!coffeeRain.isSoaked()) {
+            coffeeRainTimer = setTimeout(() => addDownpour(Math.ceil(count * 1.6)), 115);
+            return;
+          }
 
-      cycleNarutoWisdom();
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    }
+          coffeeRainTimer = setTimeout(revealCoffeeMode, 540);
+        });
+      }
 
-    function closeNarutoModal() {
-      const modal = document.getElementById("naruto-modal");
-      if (!modal) return;
+      function revealCoffeeMode() {
+        coffeeRain.element.classList.add("covering");
+        coffeeRainTimer = setTimeout(() => {
+          setMode("coffee", true);
+          coffeeRain.element.classList.add("settling");
+          coffeeRainTimer = setTimeout(clearCoffeeRain, 740);
+        }, 1150);
+      }
 
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
+      espresso.addEventListener("click", () => {
+        if (activeMode === "coffee") {
+          setMode(null);
+          return;
+        }
+        if (coffeeClicks === clicksToDownpour) return;
 
-    function cycleNarutoWisdom() {
-      const text = document.getElementById("naruto-modal-text");
-      if (!text) return;
+        coffeeClicks++;
+        coffeeRain ??= typeof makeCoffeeRain === "function" ? makeCoffeeRain() : null;
+        const count = 2 + Math.floor(12 * (1.14 ** (coffeeClicks - 1) - 1));
+        if (!coffeeRain) {
+          if (coffeeClicks === clicksToDownpour) setMode("coffee", true);
+        } else if (coffeeClicks === clicksToDownpour) {
+          coffeeRain.beginDarkening();
+          coffeeRain.addBurst(count, true);
+          coffeeRainTimer = setTimeout(() => addDownpour(Math.ceil(count * 1.6)), 460);
+        } else {
+          coffeeRain.addBurst(count);
+        }
+      });
 
-      const randomIndex = Math.floor(Math.random() * narutoWisdom.length);
-      text.textContent = narutoWisdom[randomIndex];
-    }
+      document.querySelectorAll("[data-open-naruto]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          clearCoffeeRain();
+          dialog.returnValue = "";
+          dialog.showModal();
+        });
+      });
 
-    function showNarutoToast(message) {
-      const toast = document.createElement("div");
-      toast.className = "naruto-toast";
-      toast.textContent = message;
-      document.body.appendChild(toast);
+      dialog.addEventListener("close", () => {
+        if (dialog.returnValue === "enter") setMode("naruto", true);
+      });
 
-      requestAnimationFrame(() => toast.classList.add("show"));
-
-      window.setTimeout(() => {
-        toast.classList.remove("show");
-        window.setTimeout(() => toast.remove(), 250);
-      }, 1800);
-    }
-
-    function setNarutoMode(enabled, options = {}) {
-      document.body.classList.toggle("naruto-mode", enabled);
+      leave.addEventListener("click", () => {
+        const trigger = activeMode === "coffee" ? espresso : naruto;
+        const section = trigger.closest("section");
+        setMode(null);
+        section.scrollIntoView({ behavior: "instant" });
+        trigger.focus({ preventScroll: true });
+        setActiveNav(section.id);
+      });
 
       try {
-        localStorage.setItem("naruto-mode", enabled ? "on" : "off");
-      } catch (error) {
-        // Ignore storage failures, e.g. private browsing restrictions.
+        if (localStorage.getItem("naruto-mode") === "on") setMode("naruto");
+      } catch {
+        // Storage is optional.
       }
-
-      const narutoButton = document.querySelector(".nav-theme-button");
-      if (narutoButton) {
-        narutoButton.classList.toggle("active", enabled);
-        narutoButton.textContent = enabled ? "Leave Naruto" : "Naruto";
-      }
-
-      if (enabled) {
-        document.body.classList.remove("dark-mode");
-        document.body.classList.remove("coffee-mode");
-        if (!options.silent) showNarutoToast("Coffee sage mode: activated.");
-      } else if (!options.silent) {
-        showNarutoToast("Back to regular civilian mode.");
-      }
-    }
-
-    function enterNarutoModeFromModal(button) {
-      if (button) {
-        button.classList.add("loading");
-        button.textContent = "Brewing sage coffee...";
-      }
-
-      window.setTimeout(() => {
-        setNarutoMode(true);
-        closeNarutoModal();
-
-        if (button) {
-          button.classList.remove("loading");
-          button.textContent = "Enter Naruto mode";
-        }
-      }, 850);
     }
 
     /* =========================================================
        Page initialization
        ========================================================= */
     document.addEventListener("DOMContentLoaded", () => {
-      randomizeProfilePicture();
-      randomizeNarutoWallpaper();
-
-      try {
-        if (localStorage.getItem("naruto-mode") === "on") {
-          setNarutoMode(true, { silent: true });
-        }
-      } catch (error) {
-        // Ignore storage failures.
-      }
-
-      buildCoffeeCarousel();
-
+      setupPortrait();
+      buildCoffeeFilmstrip();
+      buildCoffeePicks();
       buildNatureFilmstrip();
-
-      const espressoToggle = document.getElementById("espresso-toggle");
-      if (espressoToggle) {
-        espressoToggle.style.cursor = "pointer";
-        espressoToggle.addEventListener("click", toggleDarkMode);
-      }
+      document.getElementById("favorite-view").addEventListener("click", (event) => {
+        const index = activeCaptureImages.findIndex((photo) => photo.file === "hill81.jpg");
+        if (index < 0) return;
+        event.preventDefault();
+        openLightbox(index);
+      });
 
       const navLinks = Array.from(document.querySelectorAll(".site-nav a[data-section]"));
       const observedSections = navLinks
@@ -2277,21 +1487,16 @@ const captureImages = [
       });
       observedSections.forEach((section) => sectionObserver.observe(section));
       setActiveNav("about");
+      setupPersonalModes(setActiveNav);
 
-      document.addEventListener("keydown", (event) => {
-        const narutoModal = document.getElementById("naruto-modal");
-        if (event.key === "Escape" && narutoModal && narutoModal.classList.contains("open")) {
-          closeNarutoModal();
-          return;
-        }
-
-        const lightbox = document.getElementById("lightbox");
-        const isOpen = lightbox && lightbox.style.display === "flex";
-        if (!isOpen) return;
-
-        if (event.key === "ArrowLeft") stepLightbox(-1);
-        if (event.key === "ArrowRight") stepLightbox(1);
-        if (event.key === "Escape") closeLightbox();
+      const lightbox = document.getElementById("lightbox");
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      lightbox.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        stepLightbox(event.key === "ArrowLeft" ? -1 : 1);
       });
 
     });
